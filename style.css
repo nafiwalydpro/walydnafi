@@ -1577,3 +1577,9 @@ body {
 .noise, body::before, body::after { display:none !important; }
 .hero, .projects, .about, .services, .contact { background:transparent !important; }
 .hero::after { display:none !important; }
+
+/* Keep about copy legible on the dark shared background. */
+.about, .about .bigword, .about-text strong { color:#f4f4f4; }
+.about-text p { color:#d0d0d0; }
+.about .section-label { color:#aaa; }
+body.project-page { background:linear-gradient(180deg,#393939 0%,#1c1c1c 37%,#060606 76%,#000 100%) !important; }
