@@ -1565,3 +1565,15 @@ img{height:auto}
 #home .hero-portrait { border:0; outline:0; box-shadow:none; background:transparent; }
 #home .hero-portrait::before { display:none; }
 #home .hero-portrait img { border:0; outline:0; box-shadow:none; background:transparent; filter:grayscale(1) contrast(1.07) brightness(.91)!important; }
+
+/* Match the smooth viewport gradient used by transfer.walydnafi.fr. */
+html { background:#000 !important; }
+body {
+  background:linear-gradient(180deg,#393939 0%,#1c1c1c 37%,#060606 76%,#000 100%) !important;
+  background-attachment:fixed !important;
+  background-size:100% 100vh !important;
+  background-repeat:no-repeat !important;
+}
+.noise, body::before, body::after { display:none !important; }
+.hero, .projects, .about, .services, .contact { background:transparent !important; }
+.hero::after { display:none !important; }
