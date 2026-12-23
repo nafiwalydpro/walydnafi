@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Transfer — Walyd Nafi</title><style>html{background:#0b0b0b;color:#eee;font:14px/1.5 system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center}</style></head><body><p id="s">Ouverture de votre transfert…</p><script>
+const STORE='https://raw.githubusercontent.com/nafiwalydpro/liens/main/';
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+async function open_(){const say=t=>document.getElementById('s').textContent=t;
+const code=location.hash.slice(1);if(!/^[2-9A-HJ-NP-Za-km-z]{7}$/.test(code))return say('Ce lien est invalide.');
+try{const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(code),'PBKDF2',false,['deriveBits']);
+const d=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('walydnafi-liens-v1'),iterations:600000},k,640));
+const r=await fetch(STORE+hex(d.slice(0,16)));if(r.status===404)return say('Ce lien n’est plus disponible.');if(!r.ok)throw 0;
+const c=(await r.text()).trim();if(!/^[a-f0-9]{96}$/.test(c))throw 0;
+const h=hex(c.match(/../g).map((x,i)=>parseInt(x,16)^d[32+i]));
+location.replace('https://transfer.walydnafi.fr/#'+h.slice(0,32).replace(/(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-')+'.'+h.slice(32));
+}catch{say('Connexion impossible. Rechargez la page.')}}
+addEventListener('hashchange',open_);open_();
+</script></body></html>
